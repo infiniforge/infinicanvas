@@ -3,7 +3,7 @@
   "repositories": {
     "libinfinicanvas": {
       "url": "https://github.com/infiniforge/libinfinicanvas.git",
-      "commit": "7bfbde3ee86c4d947a658600851cc32e8c0faeaf"
+      "commit": "3158cd8299a9de356c1e268c22c68601c43fcb4a"
     },
     "libinfiniselect": {
       "url": "https://github.com/infiniforge/libinfiniselect.git",

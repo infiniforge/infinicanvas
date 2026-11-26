@@ -99,7 +99,7 @@ when no editable table is retained, including older raster-only drafts that need
 the source reopened. Reversed, unused IFF cycling records no longer invalidate
 the color table; their original chunks remain intact.
 
-**Cycles** edits supported IFF documents. Edit/add first/last index, speed in palette steps
+**Cycles** edits indexed ILBM/PBM documents. Edit/add first/last index, speed in palette steps
 per second, direction, and enabled state. The main toolbar exposes a **Play/Pause** icon when animation is available.
 Restart is in More options, the cycling dialog, and a long press on Play/Pause. IFF/bitmap playback pauses at its current phase
 and resumes; Restart begins at zero. Native GIF/WebP use Android start/stop behavior.
@@ -175,7 +175,7 @@ not implemented. This profile extends the standard PNG-only ORA format.
 | Format | Editable subset | Limits |
 | --- | --- | --- |
 | Indexed PNG | Original indexed pixel stream, palette entries, entry alpha | Palette changes preserve IDAT/frame data. Other indexed formats are not inferred from RGB. |
-| IFF ILBM/PBM | CMAP editing, palette shifts, CRNG/CCRT range editing, existing cycling preview | DRNG cells and scanline palettes are not editable; original masking stays intact. |
+| IFF ILBM/PBM | CMAP editing, palette shifts, CRNG/CCRT range editing, existing cycling preview | DRNG cells and scanline palettes are not editable; original masking stays intact. ACBM/RGB8/RGBN are raster-only imports. |
 | APNG / FLI / FLC | Complete RGBA frame snapshots, durations, order, duplication/deletion, per-frame transforms | Independent frame editing; millisecond timing; ICANIM retains ORA frame documents. |
 | OpenRaster | Separate encoded media layers, groups, extension XML, opaque files | Five preview blend modes; unknown blend properties retained. Opaque media cannot receive pixel edits. |
 | ICANIM | Timeline with layered ORA frames, timing and loops | Version 1; static frame composites during outer playback. |
@@ -191,8 +191,14 @@ image fallback while identifying the unavailable structure.
 
 Ordinary PNG/JPEG/WebP and other Canvas-supported raster/vector inputs remain
 available as still working images, with the platform/codec's actual restrictions.
-SVG becomes raster pixels. Broader format support is conditional, not a universal
-verified format matrix.
+The shared decoder opens Amiga ILBM/PBM, ACBM, RGB8/RGBN and the additional
+RECOIL-backed IFF variants, including HAM/HAM-E, SHAM/PCHG, DCTV and
+multipalette images. Fallback imports enter the editor as raster pixels; they do
+not retain indexed source identity for palette editing or source-format export.
+The library recognizes IFF `FORM` headers and the Amiga icon/bank signatures, and
+uses the same decoder route for thumbnails. SVG becomes raster pixels. Broader
+format support is conditional, not a universal verified format matrix; see the
+library's [Amiga decoder and attribution notes](../libraries/libinfinicanvas/README.md#amiga-iff-still-image-forms).
 
 ## Export and preservation
 

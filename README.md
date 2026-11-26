@@ -6,6 +6,8 @@ edited copies without overwriting the input file. Current app version: **0.7.0**
 
 ## Editing
 
+- Opens Amiga ILBM/PBM, ACBM, RGB8/RGBN and RECOIL-backed HAM, SHAM, DCTV,
+  multipalette and related IFF raster formats through the shared decoder.
 - Native working pixels, exact pixel crop/scale, smooth or nearest resampling,
   rotate/flip, brightness, contrast and saturation.
 - Rectangle, ellipse, lasso, magic wand, similar-color and border-background

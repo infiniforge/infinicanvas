@@ -23,6 +23,16 @@ that corresponding Git tags or binary releases have been published.
   allocated an Int.MAX_VALUE-sized list. Representation and actual memory limits
   remain; encoding and editing subsets are documented separately.
 
+## Unreleased — 2026-11-26
+
+- Added shared decoding and file identification for Amiga ACBM, RGBN and RGB8
+  forms, including RGB8 compression marker 3 and HAM extension aliases. ACBM
+  indexed cycling is available in viewer playback; these forms remain raster-only
+  in the editor.
+- Added RECOIL 7.0.0 as a pinned, MIT-attributed Java fallback in libinfinicanvas
+  for additional Amiga IFF variants. Added extension and magic identification,
+  thumbnail routing, and RECOIL rendering for DCTV/SHAM/PCHG/multipalette images.
+
 See [validation](docs/validation.md) for exactly which builds and checks ran and
 which handset/format acceptance work remains. See [library saving profiles](libraries/libinfinicanvas/docs/saving.md)
 for writer-specific losses and unsupported source encoders.

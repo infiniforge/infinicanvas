@@ -28,3 +28,11 @@ not an OpenRaster-standard animation format.
 
 The GIF89a writer follows the published format specification. The Graphics
 Interchange Format and GIF service mark belong to CompuServe Incorporated.
+
+RECOIL 7.0.0 is included in libinfinicanvas as a pure-Java Amiga raster fallback.
+It is copyright Piotr Fusik, 2009–2026, and licensed under MIT. The library pins
+the exact upstream source commit and retains the upstream `LICENSE`, source
+snapshot, generated Java, and required palette/font resources in
+`libraries/libinfinicanvas/third_party/recoil/` and its Android module. The app
+adds no separate runtime dependency; the attribution and license travel with the
+pinned library submodule.

@@ -788,7 +788,9 @@ class CanvasActivity : Activity() {
     }
     private fun openLayerPicker() {
         pickerPending=true; editor.stop(); update()
-        try { InfiniSelect.open(this,OpenRequest("infinicanvas","InfiniCanvas",mimeTypes=listOf("*/*")),REQUEST_LAYER) }
+        try { InfiniSelect.open(this,OpenRequest("infinicanvas","InfiniCanvas",
+            mimeTypes=(com.infinifolder.preview.CanvasCapabilities.mimeTypes + "*/*").sorted(),
+            supportedExtensions=com.infinifolder.preview.CanvasCapabilities.extensions.sorted()),REQUEST_LAYER) }
         catch(error:Exception) { pickerPending=false; editor.setMessage("Could not import image: ${error.message}") }
     }
 
@@ -924,7 +926,8 @@ class CanvasActivity : Activity() {
     private fun openPicker() {
         pickerPending=true; update()
         try { InfiniSelect.open(this,OpenRequest(clientId="infinicanvas",displayName="InfiniCanvas",
-            mimeTypes=listOf("*/*"), supportedExtensions=com.infinifolder.preview.CanvasCapabilities.extensions.sorted()),REQUEST_OPEN) }
+            mimeTypes=(com.infinifolder.preview.CanvasCapabilities.mimeTypes + "*/*").sorted(),
+            supportedExtensions=com.infinifolder.preview.CanvasCapabilities.extensions.sorted()),REQUEST_OPEN) }
         catch (error: Exception) { pickerPending=false; editor.setMessage("Could not open Files: ${error.message}") }
     }
     private fun exportInfo() {

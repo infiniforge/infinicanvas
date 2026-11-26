@@ -33,6 +33,7 @@
                 <data android:mimeType="application/x-flc" />
                 <data android:mimeType="application/x-flic" />
                 <data android:mimeType="application/x-infinicanvas-animation" />
+                <data android:mimeType="application/octet-stream" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
@@ -59,6 +60,7 @@
                 <data android:mimeType="application/x-flc" />
                 <data android:mimeType="application/x-flic" />
                 <data android:mimeType="application/x-infinicanvas-animation" />
+                <data android:mimeType="application/octet-stream" />
             </intent-filter>
         </activity>
     </application>

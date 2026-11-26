@@ -27,9 +27,11 @@ and Fit/double tap restores the fitted viewport. Pinch and viewport navigation
 remain active during playback or worker operations while edit gestures are locked.
 Tool panels pass outside touches to the exposed canvas and stay open while zooming.
 
-The open picker derives extensions from the linked Canvas decoder registry. SAF
-allows all MIME types so mislabelled legacy images are selectable. The actual
-library decode decides support. Editable palette/layer/frame import is attempted
+The open and layer pickers derive supported extensions and MIME types from the
+linked Canvas decoder registry, including RECOIL's pinned format catalog. Android
+intent filters accept images and generic octet streams; the actual library decode
+still decides support. SAF allows all MIME types so mislabelled legacy images are
+selectable. Editable palette/layer/frame import is attempted
 first; if it fails, the complete viewer and generic image pipelines still run.
 Thus unsupported PSD/XCF layer groups, Krita ZIPs or unsupported editable
 precision can open as a rendered image when the library supports them. Extended

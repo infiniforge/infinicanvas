@@ -25,8 +25,8 @@ edited copies without overwriting the input file. Current app version: **0.7.0**
   follows playback. Paused manual selection retains the scroll position.
 - **Apply to all frames** is initially checked for image operations. Turn it off
   to edit one frame or its selected layer. Bulk edits commit as one undo step.
-- Undo/redo, private draft recovery, Android Open with/Edit/Share, and SAF opening
-  and export. Infinifolder integration is optional.
+- Undo/redo, private draft recovery, Android Open with/Edit/Share, and
+  libinfiniselect-backed opening and export. Infinifolder integration is optional.
 
 The mobile interface keeps the image between compact icon bars; tool controls
 open in dialogs. Pinch/pan remains available during playback, worker operations

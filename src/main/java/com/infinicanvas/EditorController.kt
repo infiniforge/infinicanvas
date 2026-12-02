@@ -81,7 +81,7 @@ class EditorController(context:Context) {
         val source=InfiniSelect.requireSelectedSource(app,content,authoritative,displayName=nameHint,mimeType=mimeHint)
         val name=sourceName(source.contentUri,source.authoritativeUri,nameHint ?: source.displayName)
         val mime=mimeHint ?: source.mimeType ?: runCatching { app.contentResolver.getType(source.contentUri) }.getOrNull()
-        val prefix=app.contentResolver.openInputStream(source.contentUri)?.use { input ->
+        val prefix=io.github.gretchycat.infiniselect.StorageAccess.openRead(app, source.contentUri)?.use { input ->
             val b=ByteArray(256); var at=0
             while(at<b.size) { val n=input.read(b,at,b.size-at); if(n<0) break; require(n>0); at+=n }; b.copyOf(at)
         } ?: error("No readable image stream")
@@ -417,7 +417,7 @@ class EditorController(context:Context) {
         } }.getOrNull()
         return supplied ?: fallback ?: InfiniSelect.displayName(app,authoritative) ?: "Image"
     }
-    private fun readSource(uri:Uri):ByteArray=app.contentResolver.openInputStream(uri)?.use { input ->
+    private fun readSource(uri:Uri):ByteArray=io.github.gretchycat.infiniselect.StorageAccess.openRead(app, uri)?.use { input ->
         val out=ByteArrayOutputStream(); val buffer=ByteArray(65536)
         while(true) { if(Thread.currentThread().isInterrupted) throw InterruptedIOException();val n=input.read(buffer);if(n<0) break;require(n>0) { "Image stream made no progress" };out.write(buffer,0,n) }
         out.toByteArray()

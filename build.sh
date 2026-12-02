@@ -19,5 +19,6 @@ if [ -n "${TERMUX_VERSION:-}" ]; then
     if [ -z "$CANVAS_AAPT2" ]; then echo "Install aapt2 with: pkg install aapt2" >&2; exit 1; fi
     set -- "-Pandroid.aapt2FromMavenOverride=$CANVAS_AAPT2" "$@"
 fi
+python3 libraries/libinfiniselect/scripts/check-client-storage.py .
 ./gradlew assembleDebug testDebugUnitTest "$@"
 cp build/outputs/apk/debug/*.apk .

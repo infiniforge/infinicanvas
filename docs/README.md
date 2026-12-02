@@ -23,3 +23,5 @@
 
 [InfiniForge ecosystem map](ECOSYSTEM.md) is generated from the central manifest;
 do not edit it locally. Its planned-app entry predates this implementation.
+
+- [File selection and storage gateway](storage-gateway.md).

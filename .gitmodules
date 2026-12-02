@@ -7,3 +7,6 @@
 [submodule "libraries/libinfinistream"]
 	path = libraries/libinfinistream
 	url = https://github.com/infiniforge/libinfinistream.git
+[submodule "libraries/libinfinicore"]
+	path = libraries/libinfinicore
+	url = https://github.com/infiniforge/libinfinicore.git

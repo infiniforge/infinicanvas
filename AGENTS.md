@@ -36,3 +36,7 @@ InfiniCanvas is an independent Infiniforge Android image editor. The implementat
 
 - `CHANGELOG.md` — implementation milestones and feature history.
 - `docs/maintenance.md` — source pins, build/validation commands and publication order.
+
+Use the pinned libinfinibug public API for debug buttons, screenshots, report notes
+and export; see docs/debug-actions.md and libraries/libinfinibug/docs/integration.md.
+Do not add separate debug sharing, pickers, capture or GitHub authorization code.

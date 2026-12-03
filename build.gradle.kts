@@ -19,6 +19,7 @@ android {
     kotlinOptions { jvmTarget = "17" }
 }
 dependencies {
+    implementation("org.infiniforge.libinfinibug:bug-android:0.1.0")
     implementation("io.github.gretchycat.libinfinicanvas:canvas-android:0.1.0")
     implementation("io.github.gretchycat.libinfiniselect:select-android:0.1.0")
     testImplementation("junit:junit:4.13.2")

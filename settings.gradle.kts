@@ -18,3 +18,5 @@ System.setProperty("infini.dependencies", dependencyRoot.canonicalPath)
 includeBuild(dependencyRoot.resolve("libinfinistream"))
 includeBuild(dependencyRoot.resolve("libinfinicanvas"))
 includeBuild(dependencyRoot.resolve("libinfiniselect"))
+
+includeBuild("libraries/libinfinibug")

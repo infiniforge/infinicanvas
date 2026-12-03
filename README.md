@@ -99,3 +99,5 @@ See [maintenance and publishing](docs/maintenance.md) for changing those pins.
 Original app code is [MIT licensed](LICENSE.md). The app reuses the existing suite
 artwork; linked libraries retain their own licenses and notices. See
 [attribution](docs/third-party.md) and [artwork provenance](artwork/README.md).
+
+Debug builds share [standard screenshot/log export actions](docs/debug-actions.md).
